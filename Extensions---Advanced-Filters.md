@@ -68,6 +68,9 @@ awesome_handler = MessageHandler(filter_awesome, callback)
 application.add_handler(awesome_handler)
 ```
 
+> [!Tip]
+> Both `MessageFilter` and `UpdateFilter` accept optional arguments on initialization. Have a look at the commen base class [`BaseFilter`](https://docs.python-telegram-bot.org/en/stable/telegram.ext.filters.html#telegram.ext.filters.BaseFilter) for details. Make sure to call `super().__init__(…)` if you want to override the default values.
+
 ## `Filters` and `CallbackContext`
 
 You may have noticed that when using [`filters.Regex`](https://python-telegram-bot.readthedocs.io/telegram.ext.filters.html#telegram.ext.filters.Regex), the attributes [`context.matches`](https://python-telegram-bot.readthedocs.io/telegram.ext.callbackcontext.html#telegram.ext.CallbackContext.matches) and [`context.match`](https://python-telegram-bot.readthedocs.io/telegram.ext.callbackcontext.html#telegram.ext.CallbackContext.match) are set to the corresponding matches. To achieve something like this for your custom filter, you can do the following:
