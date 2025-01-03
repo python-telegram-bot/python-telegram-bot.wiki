@@ -42,6 +42,11 @@ Let's have a look at how sending a document can be done. In these examples, we'l
     ```
     When you pass a file path (note that both `str` and [`pathlib.Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path) are accepted as [`document`](https://python-telegram-bot.readthedocs.io/telegram.bot.html#telegram.Bot.send_document.params.document) parameter), PTB will automatically check if your bot is running in [local mode](https://github.com/python-telegram-bot/python-telegram-bot/wiki/Local-Bot-API-Server#how-to-use-a-local-bot-api-server-with-ptb). If it is, the file does not need to be uploaded. Otherwise, the file is read in binary mode, so just as when you pass `open('tests/test.png', 'rb')`.
 
+  > [!Tip]
+  > For advanced use cases, it's also possible to manually build an [`InputFile`](https://docs.python-telegram-bot.org/en/stable/telegram.inputfile.html#telegram.InputFile.params.obj) object and pass that object to the `document` parameter.
+  > This can for example be useful, to pass [`read_file_handle`](https://docs.python-telegram-bot.org/en/stable/telegram.inputfile.html#telegram.InputFile.params.read_file_handle).
+  > However, for most use cases, this is not necessary. 
+
 2. Sending an HTTP URL
 
     ```python

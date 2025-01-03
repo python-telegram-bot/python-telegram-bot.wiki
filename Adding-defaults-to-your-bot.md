@@ -18,8 +18,8 @@ Here is a show case for setting `parse_mode` to `ParseMode.HTML` and `tzinfo` to
 ```python
 import logging
 
-import pytz
 import datetime as dtm
+import zoneinfo
 
 from telegram.constants import ParseMode
 from telegram.ext import MessageHandler, filters, Defaults, Application
@@ -33,7 +33,7 @@ async def job(context):
     chat_id = context.job.chat_id
     timezone = context.bot.defaults.tzinfo
     local_now = dtm.datetime.now(timezone)
-    utc_now = dtm.datetime.utcnow()
+    utc_now = dtm.datetime.now(dtm.UTC)
     text = f'Running job at {local_now} in timezone {timezone}, which equals {utc_now} UTC.'
     await context.bot.send_message(chat_id=chat_id, text=text)
 
@@ -55,7 +55,7 @@ async def echo(update, context):
 
 def main():
     """Instantiate a Defaults object"""
-    defaults = Defaults(parse_mode=ParseMode.HTML, tzinfo=pytz.timezone('Europe/Berlin'))
+    defaults = Defaults(parse_mode=ParseMode.HTML, tzinfo=zoneinfo.ZoneInfo('Europe/Berlin'))
 
     application = (
         Application.builder()
