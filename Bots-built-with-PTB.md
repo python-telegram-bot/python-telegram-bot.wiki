@@ -6,6 +6,7 @@ Bots built using the `telegram.ext.Application` class (>=v20):
 | Name | Description | PTB version | Year Updated | Try it Out | 
 | --- | --- | --- | --- | --- |
 | [Akinator-Bot](https://github.com/codewarnab/akinatorbot) | Play guessing game Akinator on Telegram. | 20.6 | 2023 |  [Link](https://t.me/Akinatorq_bot) |
+| [AWS Bedrock Telegram GenAI Chatbot](https://github.com/jojo786/aws-bedrock-telegram-genai-chatbot) | Telegram conversational GenAI bot, powered by Amazon Bedrock. | 21.10 | 2025 |  [Link](https://t.me/AWSBedrockGenAIChatBot) |
 | [ChatControlCenter](https://github.com/ChatControlCenter/chatcontrolcenter) | Open source bot to administer a telegram group with different functionalities and blacklist | 21.1.1 | 2024 | [Link](https://t.me/chatcontrolcenter_bot) | 
 | [Eval Bot](https://github.com/shin-yue/eval-bot) | A simple bot to evaluates Python code asynchronously. | 21.6 | 2024 | [Link](https://t.me/runpytgbot) |
 | [PlaylistLinkExtractor](https://github.com/codewarnab/youtubePlaylistExtractorBot) | Extracts video links from a youtube  playlist  | 20.7 | 2023 |  [Link](https://t.me/PlaylistlinkextractorBot) |
