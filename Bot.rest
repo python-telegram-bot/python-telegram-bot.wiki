@@ -1,0 +1,8 @@
+
+bot = telebot.TeleBot('7206126550:AAE1qyt6dbcmPTGQb3fin24mTh60VCf1vkg')
+
+@bot.message_handler(commands=['start'])
+def send_welcome(message):
+    bot.reply_to(message, "مرحباً بك في بوتي! ماذا تريد أن تفعل؟")
+
+bot.polling()
