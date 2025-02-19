@@ -24,6 +24,7 @@ Bots built using the `telegram.ext.Application` class (>=v20):
 | [TeleLogo](https://github.com/Ronvaknins/TeleLogo) | TeleLogo is a user-friendly desktop application designed to streamline the process of adding logo (Watermark) to video files using Telegram Bot. | 21.6 | 2024 | [Link](https://github.com/Ronvaknins/TeleLogo/releases/) |
 | [Tiktok To Telegram](https://github.com/fauzaanu/Tiktok_To_Telegram) | On receiving a tiktok link this bot will send you back a watermark removed video back | 20.0a4 | 2022 | [Link](https://t.me/TokInTgBot) |
 | [Torrent Telegram Bot](https://github.com/fauzaanu/torrent_telegram_bot) | A bot that generates direct links from torrent magnet links, along with searching torrents from a search query | Unknown | 2022 | - |
+| [Transcriber Bot](https://github.com/charslab/TranscriberBot) | A popular bot for transcribing voice messages (~70k monthly users) | >=21.10 | 2025 | [Link](https://t.me/transcriber_bot) |
 | [Twitter Status Bot](https://github.com/Bibo-Joshi/twitter-status-bot) | A simple Telegram Bot that let’s you create stickers looking like Tweets on the fly. | 20.1 | 2023 | [Link](https://t.me/TwitterStatusBot) |
 
 
