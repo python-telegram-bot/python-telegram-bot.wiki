@@ -9,23 +9,15 @@ What currently needs to be done manually is updating the changelog and version f
 Process
 -------
 
-
-* Log changes to:
-
-  * `CHANGES.rst`
-
-  Since writing adding the correct links is a bit tiresome, here is a little `something`_ to help you with it.
-  It also covers the version bump (see next bullet point)
-
 * Bump version:
 
   * `telegram/_version.py`
-  * `docs/source/conf.py`
   * Replace all ocurrences of `NEXT.VERSION` by the correct version string in the docstrings
   * if the release includes a Bot API update, update `README.rst`
   * if the release drops a Python version, update `README.rst` and `pyproject.tolm`
 
 * Commit & create a PR
+* Make sure that the chango fragment is created correctly for an `internal` change. Run `chango release --uid vXX.yy` and commit the result.
 * If all checks pass, squash-merge with the commit message::
 
   Bump version to v<VERSION> (#<PR-Number>)
@@ -33,13 +25,9 @@ Process
 * Trigger the `workflow for releasing to PyPI <https://github.com/python-telegram-bot/python-telegram-bot/actions/workflows/release_pypi.yml>`_ (click "Run workflow" and select the master branch)
 * Approve the deployment request for PyPI
 * Wait for the GitHub action to finish uploding to PyPI and the GitHub releases page
-* Adjust the `new release`_:
+* Adjust the `new release`_ if necessary:
 
-  * Tag version: v<VERSION>
-  * Release title: v<VERSION>
-  * Description: <logs from CHANGES.rst>
-
-* On `Readthedocs dashboard`_ trigger a build for stable release (you'd probably need to do it twice: check the git revision being built to make sure it's the right one).
+* On `Readthedocs dashboard`_ check that `latest`, `stable` and vXX.YY are built correctly
 
 * `Close milestones`_ for this version.
 
