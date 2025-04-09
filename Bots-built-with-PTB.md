@@ -8,6 +8,7 @@ Bots built using the `telegram.ext.Application` class (>=v20):
 | [Akinator-Bot](https://github.com/codewarnab/akinatorbot) | Play guessing game Akinator on Telegram. | 20.6 | 2023 |  [Link](https://t.me/Akinatorq_bot) |
 | [AWS Bedrock Telegram GenAI Chatbot](https://github.com/jojo786/aws-bedrock-telegram-genai-chatbot) | Telegram conversational GenAI bot, powered by Amazon Bedrock. | 21.10 | 2025 |  [Link](https://t.me/AWSBedrockGenAIChatBot) |
 | [ChatControlCenter](https://github.com/ChatControlCenter/chatcontrolcenter) | Open source bot to administer a telegram group with different functionalities and blacklist | 21.1.1 | 2024 | [Link](https://t.me/chatcontrolcenter_bot) | 
+| [Ciri](https://github.com/bishalqx980/tgbot) | A simple telegram bot with various features to manage groups & much more. | 21.9 | 2025 | [@MissCiri_bot](https://t.me/MissCiri_bot) |
 | [Eval Bot](https://github.com/shin-yue/eval-bot) | A simple bot to evaluates Python code asynchronously. | 21.6 | 2024 | [Link](https://t.me/runpytgbot) |
 | [PlaylistLinkExtractor](https://github.com/codewarnab/youtubePlaylistExtractorBot) | Extracts video links from a youtube  playlist  | 20.7 | 2023 |  [Link](https://t.me/PlaylistlinkextractorBot) |
 | [Engeybot](https://github.com/fauzaanu/engeybot) | A telegram bot that uses OPENAI Completions end point to give answers for questions along with a text to speech answer as audio file | 20.1 | 2023 | [@Engeybot](https://t.me/engeybot) |
