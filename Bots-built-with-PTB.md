@@ -19,6 +19,7 @@ Bots built using the `telegram.ext.Application` class (>=v20):
 | [kmua](https://github.com/krau/kmua-bot) | A bot with multiple group entertainment functions | 20.7 | 2024 | [@kmuav2bot](https://t.me/kmuav2bot) |
 | [jackett2telegram](https://github.com/danimart1991/jackett2telegram) | Jackett Indexers RSS Feed to Telegram Bot | 21.1 | 2024 | - |
 | [microw](https://github.com/sickmz/microw)  |A telegram bot designed to track expenses. | 21.1.1 | 2024 |  - |
+| [MultiGroupMod](https://github.com/SenseiNasser/MultiGroupMod) | A powerful moderation bot that can manage multiple Telegram groups simultaneously, with features for banning users and deleting their messages across all groups. | 21.6 | 2025 | - |
 | [Rules Bot](https://github.com/python-telegram-bot/rules-bot) | A bot built by the PTB team that helps manage the PTB groups on Telegram | 20.2 | 2023 | [Link](https://t.me/roolsbot) |
 | [Shorts To Telegram](https://github.com/fauzaanu/Shorts_To_Telegram) | On receiving a YouTube Shorts Link this bot will send you back a telegram video | >=20.0a0 | 2022 | [Link](https://t.me/ShortsInTGBot) |
 | [Telegram Youtube DL](https://github.com/Kyryh/telegram-youtube-dl) | Bot that lets you download videos from Youtube and many other websites | 21.0 | 2024 | - |
