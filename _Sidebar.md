@@ -1,5 +1,3 @@
-
-***
 ## Must read
 
 1. [[Introduction to the API|Introduction-to-the-API]]
@@ -63,7 +61,7 @@
 - [[Version 4|Transition-guide-to-Version-4.0]]
 - [[Version 5|Transition-guide-to-Version-5.0]]
 - [[Version 12|Transition-guide-to-Version-12.0]]
-- [[Version 13|Transition-guide> * _**# **_-to-Version-13.0]]
+- [[Version 13|Transition-guide-to-Version-13.0]]
 - [[Version 20|Transition-guide-to-Version-20.0]]
 
 ## Administration
