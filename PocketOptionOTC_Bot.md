@@ -1,1 +1,0 @@
-PocketOptionOTC_Bot
