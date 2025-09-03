@@ -1,228 +1,238 @@
-## Introduction
-The `telegram.ext` submodule is built on top of the pure API implementation. It provides an easy-to-use interface and takes some work off the programmer, so you [don't have to repeat yourself](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself).
-
-It consists of several classes, but the most important one is [`telegram.ext.Application`](https://docs.python-telegram-bot.org/telegram.ext.application.html#telegram-ext-application).
-
-The `Application` class is responsible for fetching updates from the `update_queue`, which is where the [`Updater`](https://docs.python-telegram-bot.org/telegram.ext.updater.html#telegram-ext-updater) class continuously fetches new updates from Telegram and adds them to this queue.
-If you create an `Application` object, using [`ApplicationBuilder`](https://docs.python-telegram-bot.org/telegram.ext.applicationbuilder.html#telegram-ext-applicationbuilder), it will automatically create an `Updater` for you and link them together with an [`asyncio.Queue`](https://docs.python.org/3/library/asyncio-queue.html#asyncio.Queue). 
-You can then register handlers of different types in the `Application`, which will sort the updates fetched by the `Updater` according to the handlers you registered, and deliver them to a callback function that you defined.
-
-Every handler is an instance of any subclass of the [`telegram.ext.BaseHandler`](https://docs.python-telegram-bot.org/telegram.ext.basehandler.html#telegram.ext.BaseHandler) class. The library provides [[handler classes for almost all use cases|Types-of-Handlers]], but if you need something very specific, you can also subclass `Handler` yourself.
-
-> [!TIP]
-> To begin, you'll need an Access Token. If you have already read and followed [[Introduction to the API|Introduction-to-the-API]], you can use the one you generated then. If not: To generate an Access Token, you have to talk to [@BotFather](https://telegram.me/botfather) and follow a few simple steps (described [here](https://core.telegram.org/bots/features#botfather)). You should really read the introduction first, though.
-
-
-## Your first Bot, step-by-step
-
-Please create a new file if you want to follow this tutorial.
-We will add new content to the file several times during the tutorial.
-For the sake of brevity, we will not repeat everything every time we add something.
-
-So, *let's get started!*.
-Paste the following into your file:
-
-```python
+import sys
+import asyncio
 import logging
-from telegram import Update
-from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler
+from PyQt5.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout,
+QHBoxLayout, QTextEdit, QLineEdit, QPushButton,
+QLabel, QStatusBar, QGroupBox, QGridLayout)
+from PyQt5.QtCore import Qt, QThread, pyqtSignal
+from PyQt5.QtGui import QFont
+from telegram import Update, ReplyKeyboardMarkup
+from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes, CallbackQueryHandler
 
+# Replace with your actual bot token
+BOT_TOKEN = 8023891075:AAEh4nB0EOZt_NnYMbP3X049Uz6t9w8hDlA
+
+# Set up logging
 logging.basicConfig(
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    level=logging.INFO
+format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+level=logging.INFO
 )
 
-async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await context.bot.send_message(chat_id=update.effective_chat.id, text="I'm a bot, please talk to me!")
+class BotWorker(QThread):
+message_received = pyqtSignal(str)
 
-if __name__ == '__main__':
-    application = ApplicationBuilder().token('TOKEN').build()
-    
-    start_handler = CommandHandler('start', start)
-    application.add_handler(start_handler)
-    
-    application.run_polling()
-```
+def __init__(self, token):
+super().__init__()
+self.token = token
+self.running = False
 
-Now this is a lot to digest, so let's go through it step by step.
+def run(self):
+self.running = True
+asyncio.run(self.start_bot())
 
-```python
-import logging
-logging.basicConfig(
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    level=logging.INFO
+async def start_bot(self):
+# Create application
+application = Application.builder().token(self.token).build()
+
+# Add handlers
+application.add_handler(CommandHandler("start", self.start_command))
+application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, self.handle_message))
+
+# Start polling
+await application.initialize()
+await application.start()
+await application.updater.start_polling()
+
+# Keep running until stopped
+while self.running:
+await asyncio.sleep(1)
+
+await application.updater.stop()
+await application.stop()
+await application.shutdown()
+
+def create_reply_keyboard(self):
+# Create the custom keyboard with your buttons
+keyboard = [
+["🛒 BUY", "💰 STAKE"],
+["🚀 UNSTAKE", "🎁 CLAIM STAKE VALUE"],
+["🔑 CONNECT WALLET", "📜 COPY WALLET"],
+["🔙 BACK", "🔗 INVITE FRIENDS"]
+]
+return ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
+
+async def start_command(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+reply_markup = self.create_reply_keyboard()
+await update.message.reply_text(
+"Welcome to the Crypto Bot! Choose an option:",
+reply_markup=reply_markup
 )
-```
+self.message_received.emit(f"User {update.effective_user.first_name} started the bot")
 
-This part is for setting up `logging` module, so you will know when (and why) things don't work as expected:
+async def handle_message(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+user_message = update.message.text
+user_name = update.effective_user.first_name
 
-**Note:** Read the article on [[Exceptions, Warnings and Logging|Exceptions,-Warnings-and-Logging]] if you want to learn more.
+# Handle different button presses
+responses = {
+"🛒 BUY": "Redirecting to purchase options...",
+"💰 STAKE": "Staking interface loading...",
+"🚀 UNSTAKE": "Unstaking options displayed...",
+"🎁 CLAIM STAKE VALUE": "Processing your claim request...",
+"🔑 CONNECT WALLET": "Wallet connection interface opening...",
+"📜 COPY WALLET": "Wallet address copied to clipboard!",
+"🔙 BACK": "Returning to main menu...",
+"🔗 INVITE FRIENDS": "Generating your referral link..."
+}
 
-```python
-application = ApplicationBuilder().token('TOKEN').build()
-```
+response = responses.get(user_message, "I received your message, but I'm not sure how to handle it.")
 
-Here the first real magic happens: You have to create an `Application` object. Replace `'TOKEN'` with your Bot's API token.
-For more details on how this works, see [[this page|Builder-Pattern]].
+await update.message.reply_text(response)
+self.message_received.emit(f"{user_name}: {user_message}\nBot: {response}")
 
-**Related docs:** [`telegram.ext.ApplicationBuilder`](https://docs.python-telegram-bot.org/telegram.ext.applicationbuilder.html#telegram-ext-applicationbuilder), [`telegram.ext.Application`](https://docs.python-telegram-bot.org/telegram.ext.application.html#telegram.ext.Application)
+def stop(self):
+self.running = False
 
-The application alone doesn't do anything.
-To add functionality, we do two things.
-First, we define a function that should process a specific type of update:
+class TelegramBotGUI(QMainWindow):
+def __init__(self):
+super().__init__()
+self.bot_worker = None
+self.initUI()
 
-```python
-async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await context.bot.send_message(
-        chat_id=update.effective_chat.id,
-        text="I'm a bot, please talk to me!"
-    )
-```
+def initUI(self):
+self.setWindowTitle('Crypto Telegram Bot Controller')
+self.setGeometry(300, 300, 800, 600)
 
+# Central widget
+central_widget = QWidget()
+self.setCentralWidget(central_widget)
 
-The goal is to have this function called every time the Bot receives a Telegram message that contains the `/start` command. 
+# Main layout
+main_layout = QHBoxLayout()
+central_widget.setLayout(main_layout)
 
-As you can see, this function will receive two parameters: an `update`, which is an object that contains all the information and data that are coming from Telegram itself (like the message, the user who issued the command, etc) and a `context`, which is another object that contains information and data about the status of the library itself (like the `Bot`, the `Application`, the `job_queue`, etc).
+# Left panel for controls
+left_panel = QWidget()
+left_layout = QVBoxLayout()
+left_panel.setLayout(left_layout)
+left_panel.setMaximumWidth(300)
 
-**Related docs:** [`send_message`](https://docs.python-telegram-bot.org/telegram.bot.html#telegram.Bot.send_message), [`telegram.ext.CallbackContext` (the type of the context argument)](https://docs.python-telegram-bot.org/telegram.ext.callbackcontext.html), [`telegram.Update` (the type of update argument)](https://docs.python-telegram-bot.org/telegram.update.html)
+# Title
+title = QLabel("Crypto Bot Control Panel")
+title.setAlignment(Qt.AlignCenter)
+title.setStyleSheet("font-size: 18px; font-weight: bold; margin: 10px; color: #2c3e50;")
+title.setFont(QFont("Arial", 14, QFont.Bold))
+left_layout.addWidget(title)
 
-To tell your bot to listen to `/start` commands, you can use a `CommandHandler` (one of the provided `Handler` subclasses) and register it in the application:
+# Token input
+token_group = QGroupBox("Bot Configuration")
+token_layout = QVBoxLayout()
+token_group.setLayout(token_layout)
 
-```python
-from telegram.ext import CommandHandler
-start_handler = CommandHandler('start', start)
-application.add_handler(start_handler)
-```
+token_label = QLabel("Bot Token:")
+self.token_input = QLineEdit()
+self.token_input.setPlaceholderText("Enter your bot token from BotFather")
+self.token_input.setText(BOT_TOKEN)
+token_layout.addWidget(token_label)
+token_layout.addWidget(self.token_input)
 
-**Related docs:** [`telegram.ext.CommandHandler`](http://docs.python-telegram-bot.org/telegram.ext.commandhandler.html), [`telegram.ext.Application.add_handler`](http://docs.python-telegram-bot.org/telegram.ext.application.html#telegram.ext.Application.add_handler)
+# Control buttons
+self.start_button = QPushButton("Start Bot")
+self.start_button.setStyleSheet("QPushButton { background-color: #27ae60; color: white; }")
+self.stop_button = QPushButton("Stop Bot")
+self.stop_button.setStyleSheet("QPushButton { background-color: #e74c3c; color: white; }")
+self.stop_button.setEnabled(False)
 
-And that's all you need.
+token_layout.addWidget(self.start_button)
+token_layout.addWidget(self.stop_button)
 
-Finally, the line `application.run_polling()` runs the bot until you hit `CTRL+C`.
+left_layout.addWidget(token_group)
 
-**Related docs:** [`telegram.ext.Application.run_polling`](http://docs.python-telegram-bot.org/telegram.ext.application.html#telegram.ext.Application.run_polling)
+# Button preview
+preview_group = QGroupBox("Button Preview")
+preview_layout = QGridLayout()
+preview_group.setLayout(preview_layout)
 
-Give it a try! Start a chat with your bot and issue the `/start` command - if all went right, it will reply.
+buttons = [
+"🛒 BUY", "💰 STAKE",
+"🚀 UNSTAKE", "🎁 CLAIM STAKE VALUE",
+"🔑 CONNECT WALLET", "📜 COPY WALLET",
+"🔙 BACK", "🔗 INVITE FRIENDS"
+]
 
-But our Bot can now only answer to the `/start` command.
-Let's add another handler that listens for regular messages. Use the `MessageHandler`, another `Handler` subclass, to echo all text messages.
-First, stop your bot by hitting `CTRL+C`.
-Now define a new function and add a corresponding handler:
+positions = [(i, j) for i in range(4) for j in range(2)]
 
-```python
-from telegram import Update
-from telegram.ext import filters, MessageHandler, ApplicationBuilder, CommandHandler, ContextTypes
+for position, button in zip(positions, buttons):
+btn = QPushButton(button)
+btn.setStyleSheet("QPushButton { font-size: 10px; padding: 5px; }")
+preview_layout.addWidget(btn, *position)
 
-...
+left_layout.addWidget(preview_group)
+left_layout.addStretch()
 
-async def echo(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await context.bot.send_message(chat_id=update.effective_chat.id, text=update.message.text)
+# Right panel for logs
+right_panel = QWidget()
+right_layout = QVBoxLayout()
+right_panel.setLayout(right_layout)
 
-    
+log_label = QLabel("Bot Activity Log:")
+log_label.setStyleSheet("font-weight: bold;")
+self.log_area = QTextEdit()
+self.log_area.setReadOnly(True)
+right_layout.addWidget(log_label)
+right_layout.addWidget(self.log_area)
+
+# Add panels to main layout
+main_layout.addWidget(left_panel)
+main_layout.addWidget(right_panel)
+
+# Status bar
+self.statusBar = QStatusBar()
+self.setStatusBar(self.statusBar)
+self.statusBar.showMessage("Not connected")
+
+# Connect buttons
+self.start_button.clicked.connect(self.start_bot)
+self.stop_button.clicked.connect(self.stop_bot)
+
+def start_bot(self):
+token = self.token_input.text().strip()
+if not token:
+self.log_area.append("Please enter a valid bot token")
+return
+
+self.bot_worker = BotWorker(token)
+self.bot_worker.message_received.connect(self.update_log)
+self.bot_worker.start()
+
+self.start_button.setEnabled(False)
+self.stop_button.setEnabled(True)
+self.token_input.setEnabled(False)
+self.statusBar.showMessage("Bot running...")
+self.log_area.append("Bot started successfully with custom buttons!")
+
+def stop_bot(self):
+if self.bot_worker:
+self.bot_worker.stop()
+self.bot_worker.wait()
+
+self.start_button.setEnabled(True)
+self.stop_button.setEnabled(False)
+self.token_input.setEnabled(True)
+self.statusBar.showMessage("Bot stopped")
+self.log_area.append("Bot stopped")
+
+def update_log(self, message):
+self.log_area.append(message)
+
+def closeEvent(self, event):
+if self.bot_worker and self.bot_worker.isRunning():
+self.bot_worker.stop()
+self.bot_worker.wait()
+event.accept()
+
 if __name__ == '__main__':
-    ...
-    echo_handler = MessageHandler(filters.TEXT & (~filters.COMMAND), echo)
-    
-    application.add_handler(start_handler)
-    application.add_handler(echo_handler)
-
-    application.run_polling()
-```
-**Related docs:** [`telegram.ext.MessageHandler`](http://docs.python-telegram-bot.org/telegram.ext.messagehandler.html), [`telegram.ext.filters`](https://docs.python-telegram-bot.org/telegram.ext.filters.html)
-
-From now on, your bot should echo all non-command messages it receives.
-
-> [!NOTE]
-> The `filters` module contains a number of so-called filters that filter incoming messages for text, images, status updates and more. Any message that returns `True` for at least one of the filters passed to `MessageHandler` will be accepted. You can also write your own filters if you want. See more in [[Advanced Filters|Extensions---Advanced-Filters]].
-
-Let's add some actual functionality to your bot. We want to implement a `/caps` command that will take some text as an argument (e.g. `/caps argument`) and reply to it in CAPS. To make things easy, you will receive the arguments (as a `list`, split on spaces) that were passed to a command in the callback function:
-
-```python
-async def caps(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    text_caps = ' '.join(context.args).upper()
-    await context.bot.send_message(chat_id=update.effective_chat.id, text=text_caps)
-    
-if __name__ == '__main__':
-    ...
-    caps_handler = CommandHandler('caps', caps)
-    
-    application.add_handler(start_handler)
-    application.add_handler(echo_handler)
-    application.add_handler(caps_handler)
-
-    application.run_polling()
-```
-
-> [!NOTE]
-> Take a look at the usage of [`context.args`](https://docs.python-telegram-bot.org/telegram.ext.callbackcontext.html#telegram.ext.CallbackContext.args). The `CallbackContext` will have several attributes, depending on which handler is used.
-
-Another cool feature of the Telegram Bot API is the [inline mode](https://core.telegram.org/bots/inline). If you want to implement inline functionality for your bot, please first talk to [@BotFather](https://telegram.me/botfather) and enable inline mode using `/setinline`. It sometimes takes a while until your Bot registers as an inline bot on your client. You might be able to speed up the process by restarting your Telegram App (or sometimes, you just have to wait for a while).
-
-As your bot is obviously a very loud one, let's continue with this theme for inline. You probably know the process by now, but there are a number of new types used here, so pay some attention:
-
-```python
-from telegram import InlineQueryResultArticle, InputTextMessageContent
-from telegram.ext import InlineQueryHandler
-
-from uuid import uuid4
-
-...
-
-async def inline_caps(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    query = update.inline_query.query
-    if not query:
-        return
-    results = []
-    results.append(
-        InlineQueryResultArticle(
-            id=str(uuid4()),
-            title='Caps',
-            input_message_content=InputTextMessageContent(query.upper())
-        )
-    )
-    await context.bot.answer_inline_query(update.inline_query.id, results)
-
-if __name__ == '__main__':
-    ...
-    inline_caps_handler = InlineQueryHandler(inline_caps)
-    application.add_handler(inline_caps_handler)
-
-    application.run_polling()
-```
-**Related docs:** [telegram.ext.InlineQueryHandler](http://docs.python-telegram-bot.org/telegram.ext.inlinequeryhandler.html), [answer_inline_query](https://docs.python-telegram-bot.org/telegram.bot.html#telegram.Bot.answer_inline_query)
-
-Not bad! Your Bot can now yell on command (ha!) and via inline mode. 
-
-Some confused users might try to send commands to the bot that it doesn't understand, so you can use a `MessageHandler` with a `COMMAND` filter to reply to all commands that were not recognized by the previous handlers. 
-
-```python
-...
-
-async def unknown(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await context.bot.send_message(chat_id=update.effective_chat.id, text="Sorry, I didn't understand that command.")
-
-if __name__ == '__main__':
-    ...
-    
-    # Other handlers
-    unknown_handler = MessageHandler(filters.COMMAND, unknown)
-    application.add_handler(unknown_handler)
-
-    application.run_polling()
-```
-
-> [!IMPORTANT]
-> This handler *must* be added last.
-> If you added it before the other handlers, it would be triggered before the `CommandHandlers` had a chance to look at the update.
-> Once an update is handled, all further handlers are ignored.
-> To circumvent this, you can pass the keyword argument `group (int)` to `add_handler` with a value other than 0.
-> See [`telegram.ext.Application.add_handler`](https://docs.python-telegram-bot.org/telegram.ext.application.html#telegram.ext.Application.add_handler) and [[this wiki page|Frequently-requested-design-patterns#how-to-handle-updates-in-several-handlers]] for details.
-
-If you're done playing around, stop the bot by pressing `CTRL+C`.
-
-#### What to read next?
-Have a look at the ready-to-run [examples](https://github.com/python-telegram-bot/python-telegram-bot/tree/master/examples).
-
-Learn about the library exceptions and best practices in [[Exceptions, Warnings and Logging|Exceptions,-Warnings-and-Logging]].
-
-You want *more features*? Check out [[Extensions - JobQueue|Extensions---JobQueue]]!
+app = QApplication(sys.argv)
+window = TelegramBotGUI()
+window.show()
+sys.exit(app.exec_())
