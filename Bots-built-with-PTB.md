@@ -18,7 +18,6 @@ Bots built using the `telegram.ext.Application` class (>=v20):
 | [Instagram Assistant](https://github.com/rzashakeri/Instagram-Assistant) | Instagram Assistant on Telegram with download, upload and Lottery and Insights 💡 | 20.1 | 2023 | [Link](https://t.me/InstagramAssistantRobot) |
 | [jackett2telegram](https://github.com/danimart1991/jackett2telegram) | Jackett Indexers RSS Feed to Telegram Bot | 21.1 | 2024 | - |
 | [Kasflow-AI](https://github.com/ekaputra07/kasflow-ai) | AI-powered Telegram bot for personal expense tracking, reporting and insights (uses PTB + Langgraph). | 22.3 | 2025 | - |
-| [kmua](https://github.com/krau/kmua-bot) | A bot with multiple group entertainment functions | 20.7 | 2024 | [@kmuav2bot](https://t.me/kmuav2bot) |
 | [microw](https://github.com/sickmz/microw)  |A telegram bot designed to track expenses. | 21.1.1 | 2024 |  - |
 | [MultiGroupMod](https://github.com/SenseiNasser/MultiGroupMod) | A powerful moderation bot that can manage multiple Telegram groups simultaneously, with features for banning users and deleting their messages across all groups. | 21.6 | 2025 | - |
 | [Rules Bot](https://github.com/python-telegram-bot/rules-bot) | A bot built by the PTB team that helps manage the PTB groups on Telegram | 20.2 | 2023 | [Link](https://t.me/roolsbot) |
