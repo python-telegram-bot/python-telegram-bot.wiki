@@ -5,7 +5,7 @@ from aiogram import Bot, Dispatcher, executor, types
 from aiogram.types import ReplyKeyboardMarkup, KeyboardButton
 
 # Ваш токен бота
-TOKEN = 'Ваш_токен_бета'
+TOKEN = 8232023853:AAFxuZGqcgd53HH6YPIwPzaBxXRpfTybHYM
 
 bot = Bot(token=TOKEN)
 dp = Dispatcher(bot)
