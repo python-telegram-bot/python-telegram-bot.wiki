@@ -1,47 +1,87 @@
-[![Logo](https://github.com/python-telegram-bot/logos/raw/master/logo-text/png/ptb-logo-text_768.png)](https://python-telegram-bot.org/)
 
-# Working with PTB
 
-## Quick Start
+import random
+from aiogram import Bot, Dispatcher, executor, types
+from aiogram.types import ReplyKeyboardMarkup, KeyboardButton
 
-Our Wiki (where you currently are) contains an [Introduction to the API](https://github.com/python-telegram-bot/python-telegram-bot/wiki/Introduction-to-the-API) explaining how the pure Bot API can be accessed via `python-telegram-bot`.
-Moreover, the [Tutorial: Your first Bot](https://github.com/python-telegram-bot/python-telegram-bot/wiki/Extensions---Your-first-Bot) gives an Introduction on how chatbots can be easily programmed with the help of the `telegram.ext` module.
+# Ваш токен бота
+TOKEN = 'Ваш_токен_бета'
 
-## Resources
+bot = Bot(token=TOKEN)
+dp = Dispatcher(bot)
 
--   The [package documentation](https://docs.python-telegram-bot.org/) is the technical reference for `python-telegram-bot`.
-    It contains descriptions of all available classes, modules, methods and arguments as well as the [changelog](https://docs.python-telegram-bot.org/changelog.html).
--   The [wiki](https://github.com/python-telegram-bot/python-telegram-bot/wiki/) is home to number of more elaborate introductions of the different features of `python-telegram-bot` and other useful resources that go beyond the technical documentation.
-    See [below](#structure-of-this-wiki) for more details on what this wiki contains.
--   Our [examples section](https://docs.python-telegram-bot.org/examples.html) contains several examples that showcase the different features of both the Bot API and `python-telegram-bot`.
-    Even if it is not your approach for learning, please take a look at `echobot.py`.
-    It is the de facto base for most of the bots out there.
-    The code for these examples is released to the public domain, so you can start by grabbing the code and building on top of it.
--   The [official Telegram Bot API documentation](https://core.telegram.org/bots/api) is of course always worth a read.
+# Начальное состояние игрока
+player_state = {
+    'hp': 100,
+    'level': 1,
+    'world': None,
+    'infection_stage': 0,
+}
 
-## Getting help
+# Функция обновления состояния героя
+def update_player_state(state_update):
+    global player_state
+    player_state.update(state_update)
 
-If the resources mentioned above don't answer your questions or simply overwhelm you, there are several ways of getting help.
+# Функции проверки здоровья и заражения
+def check_health():
+    if player_state['hp'] <= 0 or player_state['infection_stage'] >= 3:
+        return False
+    else:
+        return True
 
-1.  We have a vibrant community of developers helping each other in our [Telegram group](https://telegram.me/pythontelegrambotgroup).
-    Join us! Asking a question here is often the quickest way to get a pointer in the right direction.
-2.  Ask questions by opening [a discussion](https://github.com/python-telegram-bot/python-telegram-bot/discussions/new).
-3.  You can even ask for help on Stack Overflow using the [python-telegram-bot tag](https://stackoverflow.com/questions/tagged/python-telegram-bot).
+# Основной сценарий путешествия игрока
+async def start_game(message: types.Message):
+    # Стартовая сцена игры
+    reply_markup = ReplyKeyboardMarkup(resize_keyboard=True, one_time_keyboard=False)
+    reply_markup.add(KeyboardButton('Продолжить'))
+    await bot.send_message(
+        message.chat.id,
+        'Добро пожаловать в загадочный мир!\nПеред вами древняя карта пяти миров.\nКаждый мир ждёт приключений.',
+        reply_markup=reply_markup
+    )
 
-## Structure of this Wiki
+# Переход в новый мир
+async def enter_world(world_name):
+    reply_markup = ReplyKeyboardMarkup(resize_keyboard=True, one_time_keyboard=False)
+    reply_markup.add(KeyboardButton('Исследовать'), KeyboardButton('Отдохнуть'))
+    await bot.send_message(player_state['world'], f'Вы прибыли в {world_name}. Что будете делать?', reply_markup=reply_markup)
 
-In the sidebar to the right, you can find all important pages of this wiki. They are roughly organized by the following logic:
+# Обработка основных действий игрока
+@dp.message_handler()
+async def handle_actions(message: types.Message):
+    action = message.text.lower()
+    current_world = player_state.get('world')
+    
+    if action == 'продолжить':
+        await start_game(message)
+        
+    elif action == 'исследовать':
+        event = random.choice(['найден гриб', 'атака монстра', 'заражение'])
+        
+        if event == 'найден гриб':
+            update_player_state({'hp': max(0, player_state['hp'] - 20)})
+            await bot.send_message(current_world, 'Вы нашли лечебный гриб!')
+            
+        elif event == 'атака монстра':
+            damage = random.randint(10, 30)
+            update_player_state({'hp': max(0, player_state['hp'] - damage)})
+            await bot.send_message(current_world, f'Вас атаковал монстр и нанес {damage} урона.')
+            
+        elif event == 'заражение':
+            infection_level = min(3, player_state['infection_stage'] + 1)
+            update_player_state({'infection_stage': infection_level})
+            await bot.send_message(current_world, f'Вы заразились чумой ({infection_level}/3)')
+            
+    elif action == 'отдохнуть':
+        heal_amount = random.randint(10, 20)
+        new_hp = min(100, player_state['hp'] + heal_amount)
+        update_player_state({'hp': new_hp})
+        await bot.send_message(current_world, f'Вы отдохнули и восстановили здоровье (+{heal_amount})')
 
-* **Must read:** Introductory articles and frequently referenced pages.
-* **Concepts & Important Elements:** Introductions & explanations of how the components of `telegram.ext` work and interact with each other.
-* **Notable Features:** Elaborate explanation to more advanced features of `telegram.ext`.
-* **Code Resources:** Some other resources that are not exclusively PTB-specific.
-* **Examples Explained:** An effort to make the [examples](https://github.com/python-telegram-bot/python-telegram-bot/tree/master/examples) even more accessible.
-  *You are very welcome to extend this section!*
-* **Networking:** Articles about advanced networking questions.
-* **Other resources:** More interesting & helpful stuff that can't be found in any of the above sections.
-* **Transition Guides:** Major versions usually come with breaking changes, i.e. changes that lead to code failing after upgrading. Those guides help to ease the transition.
-* **Administration:** Interesting mostly for the maintainers. They, too, need a place to take notes 🙂
+# Запуск бота
+if __name__ == '__main__':
+    executor.start_polling(dp, skip_updates=True)
+# # 
 
-## Contributing to this Wiki
-If you stumble upon a part of the wiki that is unclear or missing important points, please go ahead and drop us a message in our [Telegram Group](https://t.me/pythontelegrambotgroup), or just edit the part yourself (anyone can contribute). We'd like our wiki to be as complete as possible 🙂
+
