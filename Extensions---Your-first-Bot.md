@@ -145,6 +145,3 @@ def main() -> None:
 
 if __name__ == '__main__':
     main()
-# Пример отправки гифки
-await update.message.reply_animation('https://media.giphy.com/media/example/giphy.gif')
-pip install python-telegram-bot --upgrade
