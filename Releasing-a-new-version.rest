@@ -4,34 +4,31 @@ Releasing a new version
 This project adheres to the `Semantic Versioning`_ specification by Tom Preston-Werner.
 
 The actual release (i.e. building the distributions and uploading to PyPI) are automated via GitHub actions.
-What currently needs to be done manually is updating the changelog and version files.
+What currently needs to be done manually is updating the version file.
 
 Process
 -------
 
-* Bump version:
+* Bump version locally:
 
   * `telegram/_version.py`
-  * Replace all ocurrences of `NEXT.VERSION` by the correct version string in the docstrings
-  * if the release includes a Bot API update, update `README.rst`
-  * if the release drops a Python version, update `README.rst` and `pyproject.tolm`
 
-* Commit & create a PR
-* Make sure that the chango fragment is created correctly for an `internal` change. Run `chango release --uid vXX.yy` and commit the result.
+* Commit & create a PR with the name: "Bump Version to v.xxx"
+* Chango will commit replacing all ``NEXT.VERSION`` references. Make sure that the chango fragment for that PR is created for an ``other`` change.
 * If all checks pass, squash-merge with the commit message::
 
-  Bump version to v<VERSION> (#<PR-Number>)
+   Bump version to v<VERSION> (#<PR-Number>)
   
 * Trigger the `workflow for releasing to PyPI <https://github.com/python-telegram-bot/python-telegram-bot/actions/workflows/release_pypi.yml>`_ (click "Run workflow" and select the master branch)
 * Approve the deployment request for PyPI
-* Wait for the GitHub action to finish uploding to PyPI and the GitHub releases page
-* Adjust the `new release`_ if necessary:
+* Wait for the GitHub action to finish uploading to PyPI and the GitHub releases page.
+* Adjust the `new release`_ if necessary.
 
-* On `Readthedocs dashboard`_ check that `latest`, `stable` and vXX.YY are built correctly
-
+* Wait for the docs build to complete. Then, on the `Readthedocs dashboard`_, check that `latest`, `stable` and vXX.YY are built correctly.
+* Approve the deployment request for the Telegram channel announcement
 * `Close milestones`_ for this version.
 
-* Test in a clean virtualenv that ``pip install python-telegram-bot`` work with the new version.
+* Test in a clean virtualenv that ``pip install python-telegram-bot`` works with the new version.
 
 * If the `doc-fixes`_ branch got merged, create a new one.
 
