@@ -19,6 +19,7 @@ Bots built using the `telegram.ext.Application` class (>=v20):
 | [jackett2telegram](https://github.com/danimart1991/jackett2telegram) | Jackett Indexers RSS Feed to Telegram Bot | 21.1 | 2024 | - |
 | [Kasflow-AI](https://github.com/ekaputra07/kasflow-ai) | AI-powered Telegram bot for personal expense tracking, reporting and insights (uses PTB + Langgraph). | 22.3 | 2025 | - |
 | [microw](https://github.com/sickmz/microw)  |A telegram bot designed to track expenses. | 21.1.1 | 2024 |  - |
+| [Mitup](https://gitlab.com/meetupbot/mitup-telegram-bot) | Organize meetups in your Telegram groups without adding a bot to them: RSVPs, waiting lists, and reminders in each person's timezone. | 22.8 | 2026 | [@mitupbot](https://t.me/mitupbot?start=src_ptb) |
 | [MultiGroupMod](https://github.com/SenseiNasser/MultiGroupMod) | A powerful moderation bot that can manage multiple Telegram groups simultaneously, with features for banning users and deleting their messages across all groups. | 21.6 | 2025 | - |
 | [Rules Bot](https://github.com/python-telegram-bot/rules-bot) | A bot built by the PTB team that helps manage the PTB groups on Telegram | 20.2 | 2023 | [Link](https://t.me/roolsbot) |
 | [Shorts To Telegram](https://github.com/fauzaanu/Shorts_To_Telegram) | On receiving a YouTube Shorts Link this bot will send you back a telegram video | >=20.0a0 | 2022 | [Link](https://t.me/ShortsInTGBot) |
