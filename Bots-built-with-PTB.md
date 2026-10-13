@@ -30,6 +30,7 @@ Bots built using the `telegram.ext.Application` class (>=v20):
 | [Torrent Telegram Bot](https://github.com/fauzaanu/torrent_telegram_bot) | A bot that generates direct links from torrent magnet links, along with searching torrents from a search query | Unknown | 2022 | - |
 | [Transcriber Bot](https://github.com/charslab/TranscriberBot) | A popular bot for transcribing voice messages (~70k monthly users) | >=21.10 | 2025 | [Link](https://t.me/transcriber_bot) |
 | [Twitter Status Bot](https://github.com/Bibo-Joshi/twitter-status-bot) | A simple Telegram Bot that let’s you create stickers looking like Tweets on the fly. | 20.1 | 2023 | [Link](https://t.me/TwitterStatusBot) |
+| [vettarr](https://github.com/GeiserX/vettarr) | Self-hosted request triage: send it a link, a post, a magnet, a .torrent or a Seerr request, and it checks the title against your own rules (age rating, parents guide, genres, size, library duplicates) before it downloads, asks you or says no. | >=22.0 | 2026 | - |
 
 
 # Web Apps (v20+)
