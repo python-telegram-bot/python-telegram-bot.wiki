@@ -244,7 +244,7 @@ Usually, that is code that fits **at least one** of these criteria:
 2. *Reads* shared state and *relies on* it being correct
 3. *Modifies* local state (e.g. a variable used later in the same function)
 
-Make sure you have a good idea what *shared state* means
+Make sure you have a good idea what *shared state* means.\
 Don't hesitate to do a quick Google search on it.
 
 Let's go through our bank example line by line and note which of the criteria it matches:
