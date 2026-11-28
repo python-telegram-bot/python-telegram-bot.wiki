@@ -134,7 +134,7 @@ This includes all abstract methods of `BasePersistence`. Listing them all here w
 ## Optional Dependencies
 
 Some of the functionality of the `telegram` and `telegram.ext` modules rely on 3rd party dependencies.
-Since these features are optional to use and we aim to keep the footprint of `python-telegram-bot` small, we have reduced the number of 3rd party dependencies that automatically get's installed along with `python-telegram-bot` to a minimum.
+Since these features are optional to use and we aim to keep the footprint of `python-telegram-bot` small, we have reduced the number of 3rd party dependencies that automatically gets installed along with `python-telegram-bot` to a minimum.
 As of v20.0a5, only the 3rd party library `httpx` is installed, which is used for the default networking backend `HTTPXRequest`.
 If you wish to use any of the optional features of the `telegram` and `telegram.ext` modules, you will have to specify that while installing `python-telegram-bot` from now on.
 Please have a look at [the readme](https://docs.python-telegram-bot.org/#optional-dependencies) for further details.
