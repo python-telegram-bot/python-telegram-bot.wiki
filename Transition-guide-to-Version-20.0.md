@@ -162,7 +162,7 @@ Instead, `TelegramObject` and it's subclasses now have an argument `api_kwargs` 
 
 ## Immutability
 
-Any data objects received by Telegram represent a current state on the Telegram servers, that only be changed by making a request to Telegram (or even not at all).
+Any data objects received by Telegram represent a current state on the Telegram servers, that can only be changed by making a request to Telegram (or even not at all).
 We hence decided to make `TelegramObject` and all of its subclasses immutable, meaning:
 
 * Attributes of these classes can neither be changed nor deleted. For example `update.message = new_message` or `del update.message` will both raise `AttributeErrors`
